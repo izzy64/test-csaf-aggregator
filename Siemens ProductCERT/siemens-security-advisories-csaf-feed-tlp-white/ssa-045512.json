@@ -51,7 +51,7 @@
     ],
     "title": "SSA-045512: Node2Shell Vulnerability in Siemens Products",
     "tracking": {
-      "current_release_date": "2026-11-04T00:00:00.000Z",
+      "current_release_date": "2026-11-06T00:00:00.000Z",
       "generator": {
         "engine": {
           "name": "Siemens ProductCERT CSAF Generator",
@@ -72,10 +72,16 @@
           "legacy_version": "1.1",
           "number": "2",
           "summary": "Added Desigo CC to the affected products list."
+        },
+        {
+          "date": "2026-11-06T00:00:00.000Z",
+          "legacy_version": "1.2",
+          "number": "3",
+          "summary": "Added Gridscale X DSA and PSSE to the list of affected products"
         }
       ],
-      "status": "final",
-      "version": "2"
+      "status": "interim",
+      "version": "3"
     }
   },
   "product_tree": {
@@ -114,10 +120,38 @@
             "branches": [
               {
                 "category": "product_version_range",
+                "name": "vers:intdot/>=5.3|<5.4",
+                "product": {
+                  "name": "Gridscale X DSA >= V5.3 < V5.4",
+                  "product_id": "3"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Gridscale X DSA"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/<36.8.0",
+                "product": {
+                  "name": "Gridscale X PSS\u00aeE < V36.8.0",
+                  "product_id": "4"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Gridscale X PSS\u00aeE"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
                 "name": "vers:all/*",
                 "product": {
                   "name": "Heliox Dual Port 60kW",
-                  "product_id": "3"
+                  "product_id": "5"
                 }
               }
             ],
@@ -131,7 +165,7 @@
                 "name": "vers:all/*",
                 "product": {
                   "name": "Heliox Flex Pro",
-                  "product_id": "4"
+                  "product_id": "6"
                 }
               }
             ],
@@ -145,7 +179,7 @@
                 "name": "vers:all/*",
                 "product": {
                   "name": "SICHARGE FLEX",
-                  "product_id": "5"
+                  "product_id": "7"
                 }
               }
             ],
@@ -159,7 +193,7 @@
                 "name": "vers:all/*",
                 "product": {
                   "name": "SICHARGE UC",
-                  "product_id": "6"
+                  "product_id": "8"
                 }
               }
             ],
@@ -173,7 +207,7 @@
                 "name": "vers:all/*",
                 "product": {
                   "name": "Sifinity Go",
-                  "product_id": "7"
+                  "product_id": "9"
                 }
               }
             ],
@@ -187,7 +221,7 @@
                 "name": "vers:all/*",
                 "product": {
                   "name": "Sifinity Setup",
-                  "product_id": "8"
+                  "product_id": "10"
                 }
               }
             ],
@@ -201,7 +235,7 @@
                 "name": "vers:all/*",
                 "product": {
                   "name": "VersiCharge AC Series",
-                  "product_id": "9"
+                  "product_id": "11"
                 }
               }
             ],
@@ -215,7 +249,7 @@
                 "name": "vers:all/*",
                 "product": {
                   "name": "VersiCloud",
-                  "product_id": "10"
+                  "product_id": "12"
                 }
               }
             ],
@@ -239,14 +273,14 @@
         {
           "label": "component_not_present",
           "product_ids": [
-            "9",
             "5",
             "7",
             "6",
-            "3",
+            "12",
+            "10",
+            "9",
             "8",
-            "4",
-            "10"
+            "11"
           ]
         }
       ],
@@ -260,12 +294,14 @@
       "product_status": {
         "known_affected": [
           "1",
-          "2"
+          "2",
+          "3",
+          "4"
         ],
         "known_not_affected": [
           "10",
-          "3",
-          "4",
+          "11",
+          "12",
           "5",
           "6",
           "7",
@@ -274,6 +310,20 @@
         ]
       },
       "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Update to V36.8.0 or later version",
+          "product_ids": [
+            "4"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Update to V5.4 or later version",
+          "product_ids": [
+            "3"
+          ]
+        },
         {
           "category": "vendor_fix",
           "details": "Install the latest .NET security updates via Windows Update.",
@@ -293,7 +343,9 @@
           },
           "products": [
             "1",
-            "2"
+            "2",
+            "3",
+            "4"
           ]
         }
       ],
@@ -302,14 +354,14 @@
           "category": "impact",
           "details": "Node.js not present",
           "product_ids": [
-            "9",
             "5",
             "7",
             "6",
-            "3",
+            "12",
+            "10",
+            "9",
             "8",
-            "4",
-            "10"
+            "11"
           ]
         }
       ],

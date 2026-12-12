@@ -12,7 +12,7 @@
         "names": [
           "Roby Firnando Yusuf"
         ],
-        "organization": "Jeonbuk National University",
+        "organization": "AI Security Lab, Jeonbuk National University",
         "summary": "Reported by",
         "urls": [
           "https://www.jbnu.ac.kr/"
@@ -98,30 +98,35 @@
       "aliases": [
         "VDE-2025-106"
       ],
-      "current_release_date": "2026-02-12T09:00:00.000Z",
+      "current_release_date": "2026-12-09T10:00:00.000Z",
       "generator": {
-        "date": "2026-02-12T08:54:19.787Z",
+        "date": "2026-12-09T09:50:29.522Z",
         "engine": {
           "name": "Secvisogram",
-          "version": "2.5.42"
+          "version": "2.6.16"
         }
       },
       "id": "VDE-2025-106",
-      "initial_release_date": "2026-01-26T10:00:00.000Z",
+      "initial_release_date": "2025-12-10T10:00:00.000Z",
       "revision_history": [
+        {
+          "date": "2026-12-09T10:00:00.000Z",
+          "number": "2.0.1",
+          "summary": "Changed reference URL "
+        },
+        {
+          "date": "2026-12-04T15:00:00.000Z",
+          "number": "2.0.0",
+          "summary": "Improve versioning of purls"
+        },
         {
           "date": "2025-12-10T10:00:00.000Z",
           "number": "1.0.0",
           "summary": "Initial revision"
-        },
-        {
-          "date": "2026-02-12T09:00:00.000Z",
-          "number": "1.0.1",
-          "summary": "A typo was corrected in the CVE description."
         }
       ],
       "status": "final",
-      "version": "1.0.1"
+      "version": "2.0.1"
     }
   },
   "product_tree": {
@@ -134,7 +139,7 @@
                 "branches": [
                   {
                     "category": "product_version_range",
-                    "name": "vers:npm/<14.4.267",
+                    "name": "vers:npm/>=1.0.0|<14.4.267",
                     "product": {
                       "name": "TwinCAT.HMI.Server tcpkg package <14.4.267",
                       "product_id": "CSAFPID-51001",
@@ -173,7 +178,7 @@
                 "branches": [
                   {
                     "category": "product_version_range",
-                    "name": "vers:bsd/<14.4.267",
+                    "name": "vers:bsd/>=1.0.0|<14.4.267",
                     "product": {
                       "name": "TF2000-HMI-Server OS software package for TwinCAT/BSD <14.4.267",
                       "product_id": "CSAFPID-51011",
@@ -214,12 +219,12 @@
                     "branches": [
                       {
                         "category": "product_version_range",
-                        "name": "vers:deb/<14.4.267",
+                        "name": "vers:deb/>=1.0.0|<14.4.267",
                         "product": {
                           "name": "tf2000-hmi-server OS software package for Beckhoff RT Linux(R) on ARM64 <14.4.267",
                           "product_id": "CSAFPID-51021",
                           "product_identification_helper": {
-                            "purl": "pkg:deb/beckhoff/tf2000-hmi-server@14.4.267?arch=arm64&vers=%3C14.4.267"
+                            "purl": "pkg:deb/beckhoff/tf2000-hmi-server?arch=arm64&vers=%3C14.4.267"
                           }
                         }
                       },
@@ -253,12 +258,12 @@
                     "branches": [
                       {
                         "category": "product_version_range",
-                        "name": "vers:deb/<14.4.267",
+                        "name": "vers:deb/>=1.0.0|<14.4.267",
                         "product": {
                           "name": "tf2000-hmi-server for Beckhoff RT Linux(R) on AMD64 <14.4.267",
                           "product_id": "CSAFPID-51031",
                           "product_identification_helper": {
-                            "purl": "pkg:deb/beckhoff/tf2000-hmi-server@14.4.267?arch=amd64&vers=%3C14.4.267"
+                            "purl": "pkg:deb/beckhoff/tf2000-hmi-server?arch=amd64&vers=%3C14.4.267"
                           }
                         }
                       },
@@ -331,7 +336,7 @@
           "names": [
             "Roby Firnando Yusuf"
           ],
-          "organization": "Jeonbuk National University",
+          "organization": "AI Security Lab, Jeonbuk National University",
           "summary": "Roby Firnando Yusuf reported the vulnerability to Beckhoff"
         }
       ],
@@ -343,8 +348,8 @@
       "notes": [
         {
           "category": "description",
-          "text": "An high privileged remote attacker can inject arbitrary content into the custom CSS field on the affected devices due to improper neutralization of input during web page generation ('Cross-site Scripting').\n\n",
-          "title": "CVE Description"
+          "text": "A high privileged remote attacker can inject arbitrary content into the custom CSS field on the affected devices due to improper neutralization of input during web page generation ('Cross-site Scripting').",
+          "title": "CVE description"
         }
       ],
       "product_status": {
@@ -398,7 +403,7 @@
           ]
         }
       ],
-      "title": "CVE-2025-41768"
+      "title": "Beckhoff: XSS Vulnerability in TwinCAT 3 HMI Server"
     }
   ]
 }

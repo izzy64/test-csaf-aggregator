@@ -1,0 +1,352 @@
+{
+  "document": {
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Disclosure is not limited. (TLPv2: TLP:CLEAR)",
+      "tlp": {
+        "label": "WHITE"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Two vulnerabilities affecting Microsoft components commonly used with Internet Information Services (IIS) have been published, commonly referred to as \"NemesIIS\" (CVE-2026-142748) and \"iis2bleed\" (CVE-2026-145705). NemesIIS is an improper control of code generation ('code injection') vulnerability in the .NET Framework that could allow an unauthenticated remote attacker to execute arbitrary code. iis2bleed is an out-of-bounds read in Windows HTTP.sys that could allow an unauthenticated remote attacker to disclose information. This advisory covers the status of impact of various Siemens software products.\n\nSiemens recommends to apply the available updates and countermeasures.",
+        "title": "Summary"
+      },
+      {
+        "category": "general",
+        "text": "As a general security measure Siemens strongly recommends to protect network access to affected products with appropriate mechanisms. It is advised to follow recommended security practices in order to run the devices in a protected IT environment.",
+        "title": "General Recommendations"
+      },
+      {
+        "category": "general",
+        "text": "For further inquiries on security vulnerabilities in Siemens products and solutions, please contact the Siemens ProductCERT: https://www.siemens.com/cert/advisories",
+        "title": "Additional Resources"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "The use of Siemens Security Advisories is subject to the terms and conditions listed on: https://www.siemens.com/productcert/terms-of-use.",
+        "title": "Terms of Use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "productcert@siemens.com",
+      "name": "Siemens ProductCERT",
+      "namespace": "https://www.siemens.com"
+    },
+    "references": [
+      {
+        "category": "self",
+        "summary": "SSA-774070: NemesIIS and iis2bleed Vulnerabilities in Siemens Products - HTML Version",
+        "url": "https://cert-portal.siemens.com/productcert/html/ssa-774070.html"
+      },
+      {
+        "category": "self",
+        "summary": "SSA-774070: NemesIIS and iis2bleed Vulnerabilities in Siemens Products - CSAF Version",
+        "url": "https://cert-portal.siemens.com/productcert/csaf/ssa-774070.json"
+      }
+    ],
+    "title": "SSA-774070: NemesIIS and iis2bleed Vulnerabilities in Siemens Products",
+    "tracking": {
+      "current_release_date": "2026-12-10T00:00:00.000Z",
+      "generator": {
+        "engine": {
+          "name": "Siemens ProductCERT CSAF Generator",
+          "version": "1"
+        }
+      },
+      "id": "SSA-774070",
+      "initial_release_date": "2026-12-10T00:00:00.000Z",
+      "revision_history": [
+        {
+          "date": "2026-12-10T00:00:00.000Z",
+          "legacy_version": "1.0",
+          "number": "1",
+          "summary": "Publication Date"
+        },
+        {
+          "date": "2026-12-10T00:00:00.000Z",
+          "legacy_version": "1.1",
+          "number": "2",
+          "summary": "Added Desigo CC family V10 to the list of affected products"
+        }
+      ],
+      "status": "final",
+      "version": "2"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "Desigo CC family V10",
+                  "product_id": "1"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Desigo CC family V10"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "Desigo CC family V8",
+                  "product_id": "2"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Desigo CC family V8"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "Desigo CC family V9",
+                  "product_id": "3"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Desigo CC family V9"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SiPass",
+                  "product_id": "4"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SiPass"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIPORT",
+                  "product_id": "5"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIPORT"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "Siveillance Video",
+                  "product_id": "6"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Siveillance Video"
+          }
+        ],
+        "category": "vendor",
+        "name": "Siemens"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-142748",
+      "cwe": {
+        "id": "CWE-94",
+        "name": "Improper Control of Generation of Code ('Code Injection')"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "text": "Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network.",
+          "title": "CVE Description"
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "6"
+        ]
+      },
+      "remediations": [
+        {
+          "category": "mitigation",
+          "details": "If the security update cannot be installed immediately, restrict access to affected IIS web applications to trusted networks and hosts, for example by using a VPN, firewall rules, or IP allowlisting. These measures reduce exposure but do not eliminate the vulnerability.",
+          "product_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "Restrict network access to the IIS web server to trusted networks and hosts only, for example with firewall rules. Do not expose the affected systems directly to the internet. Operate them within a protected network environment and follow Siemens' operational guidelines for industrial security. This reduces the exposure but does not replace installing the updates.",
+          "product_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Install the latest Windows and .NET security updates via Windows Update.",
+          "product_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 9.8,
+            "baseSeverity": "CRITICAL",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6"
+          ]
+        }
+      ],
+      "title": "CVE-2026-142748"
+    },
+    {
+      "cve": "CVE-2026-145705",
+      "cwe": {
+        "id": "CWE-125",
+        "name": "Out-of-bounds Read"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "text": "Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.",
+          "title": "CVE Description"
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "remediations": [
+        {
+          "category": "mitigation",
+          "details": "If sensitive application configuration data may have been exposed before the security update was installed, assess the system for potential compromise and rotate potentially disclosed secrets, such as ASP.NET machine keys and database credentials, as applicable. Installing the security update does not invalidate previously compromised credentials or cryptographic keys.",
+          "product_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "If the security update cannot be installed immediately, consider temporarily disabling HTTP/2 and HTTP/3 in HTTP.sys. This may affect applications and services that depend on these protocols. Verify compatibility before applying the configuration changes and restart the affected systems afterward.",
+          "product_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "Restrict network access to the IIS web server to trusted networks and hosts only, for example with firewall rules. Do not expose the affected systems directly to the internet. Operate them within a protected network environment and follow Siemens' operational guidelines for industrial security. This reduces the exposure but does not replace installing the updates.",
+          "product_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Install the latest Windows and .NET security updates via Windows Update.",
+          "product_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Install the latest Windows security updates via Windows Update.",
+          "product_ids": [
+            "5"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 7.5,
+            "baseSeverity": "HIGH",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "version": "3.1"
+          },
+          "products": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        }
+      ],
+      "title": "CVE-2026-145705"
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "document": {
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Disclosure is not limited. (TLPv2: TLP:CLEAR)",
+      "tlp": {
+        "label": "WHITE"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "The products listed below contain an SSH vulnerability. The vulnerability could allow a secret extraction.\n\nSiemens has released a new version for Siveillance Intrusion MP3 and recommends to update to the latest version. Siemens recommends specific mitigations for products where fixes are not or not yet available.\n\nIn accordance with EN 50131 standards, please contact your local Siemens service for a Software Update.",
+        "title": "Summary"
+      },
+      {
+        "category": "general",
+        "text": "As a general security measure Siemens strongly recommends to protect network access to affected products with appropriate mechanisms. It is advised to follow recommended security practices in order to run the devices in a protected IT environment.",
+        "title": "General Recommendations"
+      },
+      {
+        "category": "general",
+        "text": "For further inquiries on security vulnerabilities in Siemens products and solutions, please contact the Siemens ProductCERT: https://www.siemens.com/cert/advisories",
+        "title": "Additional Resources"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "The use of Siemens Security Advisories is subject to the terms and conditions listed on: https://www.siemens.com/productcert/terms-of-use.",
+        "title": "Terms of Use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "productcert@siemens.com",
+      "name": "Siemens ProductCERT",
+      "namespace": "https://www.siemens.com"
+    },
+    "references": [
+      {
+        "category": "self",
+        "summary": "SSA-944461: SSH Vulnerability in Siveillance Intrusion - HTML Version",
+        "url": "https://cert-portal.siemens.com/productcert/html/ssa-944461.html"
+      },
+      {
+        "category": "self",
+        "summary": "SSA-944461: SSH Vulnerability in Siveillance Intrusion - CSAF Version",
+        "url": "https://cert-portal.siemens.com/productcert/csaf/ssa-944461.json"
+      }
+    ],
+    "title": "SSA-944461: SSH Vulnerability in Siveillance Intrusion",
+    "tracking": {
+      "current_release_date": "2026-12-15T00:00:00.000Z",
+      "generator": {
+        "engine": {
+          "name": "Siemens ProductCERT CSAF Generator",
+          "version": "1"
+        }
+      },
+      "id": "SSA-944461",
+      "initial_release_date": "2026-12-15T00:00:00.000Z",
+      "revision_history": [
+        {
+          "date": "2026-12-15T00:00:00.000Z",
+          "legacy_version": "1.0",
+          "number": "1",
+          "summary": "Publication Date"
+        }
+      ],
+      "status": "interim",
+      "version": "1"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "Siveillance Intrusion MP2",
+                  "product_id": "1"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Siveillance Intrusion MP2"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "Siveillance Intrusion ADV-200 Series",
+                  "product_id": "2"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Siveillance Intrusion ADV-200 Series"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "Siveillance Intrusion PRO-300 Series",
+                  "product_id": "3"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Siveillance Intrusion PRO-300 Series"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "Siveillance Intrusion PRO-400 Series",
+                  "product_id": "4"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Siveillance Intrusion PRO-400 Series"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "Siveillance Intrusion PRO-800 Series",
+                  "product_id": "5"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Siveillance Intrusion PRO-800 Series"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/<3.0.2",
+                "product": {
+                  "name": "Siveillance Intrusion MP3 < MP3.0 SP2",
+                  "product_id": "6"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Siveillance Intrusion MP3"
+          }
+        ],
+        "category": "vendor",
+        "name": "Siemens"
+      }
+    ],
+    "relationships": [
+      {
+        "category": "installed_on",
+        "full_product_name": {
+          "name": "Siveillance Intrusion MP2 installed on Siveillance Intrusion ADV-200 Series",
+          "product_id": "7"
+        },
+        "product_reference": "1",
+        "relates_to_product_reference": "2"
+      },
+      {
+        "category": "installed_on",
+        "full_product_name": {
+          "name": "Siveillance Intrusion MP2 installed on Siveillance Intrusion PRO-300 Series",
+          "product_id": "8"
+        },
+        "product_reference": "1",
+        "relates_to_product_reference": "3"
+      },
+      {
+        "category": "installed_on",
+        "full_product_name": {
+          "name": "Siveillance Intrusion MP2 installed on Siveillance Intrusion PRO-400 Series",
+          "product_id": "9"
+        },
+        "product_reference": "1",
+        "relates_to_product_reference": "4"
+      },
+      {
+        "category": "installed_on",
+        "full_product_name": {
+          "name": "Siveillance Intrusion MP2 installed on Siveillance Intrusion PRO-800 Series",
+          "product_id": "10"
+        },
+        "product_reference": "1",
+        "relates_to_product_reference": "5"
+      },
+      {
+        "category": "installed_on",
+        "full_product_name": {
+          "name": "Siveillance Intrusion MP3 installed on Siveillance Intrusion ADV-200 Series",
+          "product_id": "11"
+        },
+        "product_reference": "6",
+        "relates_to_product_reference": "2"
+      },
+      {
+        "category": "installed_on",
+        "full_product_name": {
+          "name": "Siveillance Intrusion MP3 installed on Siveillance Intrusion PRO-300 Series",
+          "product_id": "12"
+        },
+        "product_reference": "6",
+        "relates_to_product_reference": "3"
+      },
+      {
+        "category": "installed_on",
+        "full_product_name": {
+          "name": "Siveillance Intrusion MP3 installed on Siveillance Intrusion PRO-400 Series",
+          "product_id": "13"
+        },
+        "product_reference": "6",
+        "relates_to_product_reference": "4"
+      },
+      {
+        "category": "installed_on",
+        "full_product_name": {
+          "name": "Siveillance Intrusion MP3 installed on Siveillance Intrusion PRO-800 Series",
+          "product_id": "14"
+        },
+        "product_reference": "6",
+        "relates_to_product_reference": "5"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2016-2183",
+      "cwe": {
+        "id": "CWE-200",
+        "name": "Exposure of Sensitive Information to an Unauthorized Actor"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "text": "The DES and Triple DES ciphers, as used in the TLS, SSH, and IPSec protocols and other protocols and products, have a birthday bound of approximately four billion blocks, which makes it easier for remote attackers to obtain cleartext data via a birthday attack against a long-duration encrypted session, as demonstrated by an HTTPS session using Triple DES in CBC mode, aka a \"Sweet32\" attack.",
+          "title": "CVE Description"
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "7",
+          "8",
+          "9"
+        ]
+      },
+      "remediations": [
+        {
+          "category": "mitigation",
+          "details": "Deactivate the SSH-Server if not required, and if deactivation is supported by the product",
+          "product_ids": [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "Restrict access to the affected systems, especially to port 22/tcp to trusted IP addresses only",
+          "product_ids": [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "category": "no_fix_planned",
+          "details": "Currently no fix is planned",
+          "product_ids": [
+            "10",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Update to MP3.0 SP2 or later version",
+          "product_ids": [
+            "11",
+            "12",
+            "13",
+            "14"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 7.5,
+            "baseSeverity": "HIGH",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "version": "3.1"
+          },
+          "products": [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "7",
+            "8",
+            "9"
+          ]
+        }
+      ],
+      "title": "CVE-2016-2183"
+    }
+  ]
+}

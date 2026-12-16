@@ -1,0 +1,151 @@
+{
+  "document": {
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Disclosure is not limited. (TLPv2: TLP:CLEAR)",
+      "tlp": {
+        "label": "WHITE"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Mendix Forgot Password Module contains an insufficiently protected credential vulnerability that could allow an attacker to take over the account of a user who is completing a password reset.\n\nSiemens has released a new version for Mendix Forgot Password and recommends to update to the latest version.",
+        "title": "Summary"
+      },
+      {
+        "category": "general",
+        "text": "As a general security measure, Siemens strongly recommends to protect network access to devices with appropriate mechanisms. In order to operate the devices in a protected IT environment, Siemens recommends to configure the environment according to Siemens' operational guidelines for Industrial Security (Download: https://www.siemens.com/cert/operational-guidelines-industrial-security), and to follow the recommendations in the product manuals.\n\nAdditional information on Industrial Security by Siemens can be found at: https://www.siemens.com/industrialsecurity",
+        "title": "General Recommendations"
+      },
+      {
+        "category": "general",
+        "text": "For further inquiries on security vulnerabilities in Siemens products and solutions, please contact the Siemens ProductCERT: https://www.siemens.com/cert/advisories",
+        "title": "Additional Resources"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "The use of Siemens Security Advisories is subject to the terms and conditions listed on: https://www.siemens.com/productcert/terms-of-use.",
+        "title": "Terms of Use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "productcert@siemens.com",
+      "name": "Siemens ProductCERT",
+      "namespace": "https://www.siemens.com"
+    },
+    "references": [
+      {
+        "category": "self",
+        "summary": "SSA-282898: Insufficiently Protected Credential Vulnerability in Mendix Forgot Password Module - HTML Version",
+        "url": "https://cert-portal.siemens.com/productcert/html/ssa-282898.html"
+      },
+      {
+        "category": "self",
+        "summary": "SSA-282898: Insufficiently Protected Credential Vulnerability in Mendix Forgot Password Module - CSAF Version",
+        "url": "https://cert-portal.siemens.com/productcert/csaf/ssa-282898.json"
+      }
+    ],
+    "title": "SSA-282898: Insufficiently Protected Credential Vulnerability in Mendix Forgot Password Module",
+    "tracking": {
+      "current_release_date": "2026-12-16T00:00:00.000Z",
+      "generator": {
+        "engine": {
+          "name": "Siemens ProductCERT CSAF Generator",
+          "version": "1"
+        }
+      },
+      "id": "SSA-282898",
+      "initial_release_date": "2026-12-16T00:00:00.000Z",
+      "revision_history": [
+        {
+          "date": "2026-12-16T00:00:00.000Z",
+          "legacy_version": "1.0",
+          "number": "1",
+          "summary": "Publication Date"
+        }
+      ],
+      "status": "interim",
+      "version": "1"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/>=6.4.0|<6.6.0",
+                "product": {
+                  "name": "Mendix Forgot Password >= V6.4.0 < V6.6.0",
+                  "product_id": "1"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Mendix Forgot Password"
+          }
+        ],
+        "category": "vendor",
+        "name": "Siemens"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-152677",
+      "cwe": {
+        "id": "CWE-522",
+        "name": "Insufficiently Protected Credentials"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "text": "The Forgot Password Module lets users reset their password and then signs them in automatically. For this it creates a short-lived sign-in token and stores it in the app's database. In affected versions, the module's access rules allow anyone who is not logged in to read that stored token. A token is valid for about 5 seconds. An attacker who keeps requesting these tokens can obtain one while a user is finishing a password reset, and use it to sign in as that user. \r\n\r\nThis could allow an unauthenticated remote attacker to hijack an account.",
+          "title": "CVE Description"
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "1"
+        ]
+      },
+      "remediations": [
+        {
+          "category": "mitigation",
+          "details": "In the module's domain model, remove read access to AuthResetTemp.UUID for the Guest_ResetPassword and Guest_SignUp module roles, or add an XPath constraint so those roles can't read other users' records.",
+          "product_ids": [
+            "1"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Update to V6.6.0 or later version",
+          "product_ids": [
+            "1"
+          ],
+          "url": "https://marketplace.mendix.com/link/component/1296"
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 8.1,
+            "baseSeverity": "HIGH",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+            "version": "3.1"
+          },
+          "products": [
+            "1"
+          ]
+        }
+      ],
+      "title": "CVE-2026-152677"
+    }
+  ]
+}

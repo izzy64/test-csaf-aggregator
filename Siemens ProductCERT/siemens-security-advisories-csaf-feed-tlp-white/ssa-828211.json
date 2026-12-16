@@ -12,7 +12,7 @@
     "notes": [
       {
         "category": "summary",
-        "text": "SIMATIC S7-PLCSIM Advanced contains a vulnerability that could allow an attacker to cause a denial of service condition.\n\nSiemens is preparing fix versions and recommends specific countermeasures for products where fixes are not, or not yet available.",
+        "text": "SIMATIC S7-PLCSIM Advanced contains a vulnerability that could allow an attacker to cause a denial of service condition.\n\nSiemens has released a new version for SIMATIC S7-PLCSIM Advanced and recommends to update to the latest version.",
         "title": "Summary"
       },
       {
@@ -51,7 +51,7 @@
     ],
     "title": "SSA-828211: Denial of Service Vulnerability in SIMATIC S7-PLCSIM Advanced",
     "tracking": {
-      "current_release_date": "2026-07-14T00:00:00.000Z",
+      "current_release_date": "2026-12-08T00:00:00.000Z",
       "generator": {
         "engine": {
           "name": "Siemens ProductCERT CSAF Generator",
@@ -66,10 +66,16 @@
           "legacy_version": "1.0",
           "number": "1",
           "summary": "Publication Date"
+        },
+        {
+          "date": "2026-12-08T00:00:00.000Z",
+          "legacy_version": "1.1",
+          "number": "2",
+          "summary": "Added fix for SIMATIC S7-PLCSIM Advanced"
         }
       ],
       "status": "interim",
-      "version": "1"
+      "version": "2"
     }
   },
   "product_tree": {
@@ -80,9 +86,9 @@
             "branches": [
               {
                 "category": "product_version_range",
-                "name": "vers:all/*",
+                "name": "vers:intdot/<9.0",
                 "product": {
-                  "name": "SIMATIC S7-PLCSIM Advanced",
+                  "name": "SIMATIC S7-PLCSIM Advanced < V9.0",
                   "product_id": "1"
                 }
               }
@@ -138,11 +144,12 @@
           ]
         },
         {
-          "category": "none_available",
-          "details": "Currently no fix is available",
+          "category": "vendor_fix",
+          "details": "Update to V9.0 or later version",
           "product_ids": [
             "1"
-          ]
+          ],
+          "url": "https://support.industry.siemens.com/cs/ww/en/view/110006466/"
         }
       ],
       "scores": [

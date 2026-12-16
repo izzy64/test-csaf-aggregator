@@ -1,0 +1,150 @@
+{
+  "document": {
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Disclosure is not limited. (TLPv2: TLP:CLEAR)",
+      "tlp": {
+        "label": "WHITE"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "SENTRON 7KT PAC1261 Data Manager is affected by CVE-2026-98432. The vulnerability is a use-after-free in the Linux kernel\u2019s IPv4 TCP connection handling that could allow an unauthenticated remote attacker to cause memory corruption, a denial of service, or potentially execute arbitrary code.\n\nSiemens is preparing fixes and recommends mitigations for products where fixes are not or not yet available.",
+        "title": "Summary"
+      },
+      {
+        "category": "general",
+        "text": "As a general security measure, Siemens strongly recommends to protect network access to devices with appropriate mechanisms. In order to operate the devices in a protected IT environment, Siemens recommends to configure the environment according to Siemens' operational guidelines for Industrial Security (Download: https://www.siemens.com/cert/operational-guidelines-industrial-security), and to follow the recommendations in the product manuals.\nAdditional information on Industrial Security by Siemens can be found at: https://www.siemens.com/industrialsecurity",
+        "title": "General Recommendations"
+      },
+      {
+        "category": "general",
+        "text": "For further inquiries on security vulnerabilities in Siemens products and solutions, please contact the Siemens ProductCERT: https://www.siemens.com/cert/advisories",
+        "title": "Additional Resources"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "The use of Siemens Security Advisories is subject to the terms and conditions listed on: https://www.siemens.com/productcert/terms-of-use.",
+        "title": "Terms of Use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "productcert@siemens.com",
+      "name": "Siemens ProductCERT",
+      "namespace": "https://www.siemens.com"
+    },
+    "references": [
+      {
+        "category": "self",
+        "summary": "SSA-427637: Use-After-Free Vulnerability in SENTRON 7KT PAC1261 Data Manager - HTML Version",
+        "url": "https://cert-portal.siemens.com/productcert/html/ssa-427637.html"
+      },
+      {
+        "category": "self",
+        "summary": "SSA-427637: Use-After-Free Vulnerability in SENTRON 7KT PAC1261 Data Manager - CSAF Version",
+        "url": "https://cert-portal.siemens.com/productcert/csaf/ssa-427637.json"
+      }
+    ],
+    "title": "SSA-427637: Use-After-Free Vulnerability in SENTRON 7KT PAC1261 Data Manager",
+    "tracking": {
+      "current_release_date": "2026-12-08T00:00:00.000Z",
+      "generator": {
+        "engine": {
+          "name": "Siemens ProductCERT CSAF Generator",
+          "version": "1"
+        }
+      },
+      "id": "SSA-427637",
+      "initial_release_date": "2026-12-08T00:00:00.000Z",
+      "revision_history": [
+        {
+          "date": "2026-12-08T00:00:00.000Z",
+          "legacy_version": "1.0",
+          "number": "1",
+          "summary": "Publication Date"
+        }
+      ],
+      "status": "interim",
+      "version": "1"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SENTRON 7KT PAC1261 Data Manager",
+                  "product_id": "1"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SENTRON 7KT PAC1261 Data Manager"
+          }
+        ],
+        "category": "vendor",
+        "name": "Siemens"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-98432",
+      "cwe": {
+        "id": "CWE-416",
+        "name": "Use After Free"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "text": "In the Linux kernel, the following vulnerability has been resolved:\r\n\r\nipv4: free inet_opt and ireq_opt after an RCU grace period\r\n\r\ntcp_v4_syn_recv_sock() transfers ownership of ireq->ireq_opt to the\r\nchild socket (newinet->inet_opt) without copying it.\r\n\r\nAnother cpu can concurrently process a retransmitted SYN for the same\r\nrequest socket, and send a SYNACK from tcp_check_req().\r\ntcp_v4_send_synack() and inet_csk_route_req() read ireq->ireq_opt\r\nunder rcu_read_lock() only, and ip_build_and_send_pkt() and\r\nip_options_build() then read opt->optlen twice.\r\n\r\nNote that the SYNACK timer itself is not an issue: it holds a\r\nreference on its request socket, and inet_csk_reqsk_queue_drop()\r\ncalls timer_delete_sync() before the child can be freed.\r\n\r\nSince commit 079096f103fa (\"tcp/dccp: install syn_recv requests\r\ninto ehash table\"), request sockets are processed without holding\r\nthe listener lock, so nothing prevents the child socket from being\r\nfreed while the SYNACK is still being built. TCP child sockets do\r\nnot have SOCK_RCU_FREE, and inet_sock_destruct() frees inet_opt\r\nwith a plain kfree(), leading to a use-after-free in\r\nip_options_build().\r\n\r\nA similar issue exists with request socket migration\r\n(net.ipv4.tcp_migrate_req=1, or a BPF_SK_REUSEPORT_SELECT_OR_MIGRATE\r\nprogram). reqsk_timer_handler() clones the request socket with\r\ninet_reqsk_clone(), so that the old request socket and its clone\r\nshare the same ireq_opt, then reqsk_migrate_reset() clears the\r\npointer in the old one. Another cpu holding a reference on the old\r\nrequest socket can still be using these options (sending a SYNACK,\r\nor creating a child in tcp_v4_syn_recv_sock()) when the clone is\r\nfreed, and tcp_v4_reqsk_destructor() also uses a plain kfree().\r\n\r\nReaders already use RCU, and other paths replacing inet_opt\r\n(do_ip_setsockopt(), cipso_v4_sock_setattr()...) already use\r\nkfree_rcu(). Use kfree_rcu() in inet_sock_destruct() and\r\ntcp_v4_reqsk_destructor() as well.\r\n\r\nIPv6 is not affected by the first issue, because tcp_v6_syn_recv_sock()\r\nduplicates the options. tcp_v6_reqsk_destructor() has the same\r\nmigration issue with ipv6_opt, which is only set by CALIPSO. This\r\nwill be addressed in a separate patch.",
+          "title": "CVE Description"
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "1"
+        ]
+      },
+      "remediations": [
+        {
+          "category": "mitigation",
+          "details": "Operate the product only within a controlled network zone and restrict network connections to trusted services within that zone.",
+          "product_ids": [
+            "1"
+          ]
+        },
+        {
+          "category": "none_available",
+          "details": "Currently no fix is available",
+          "product_ids": [
+            "1"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 9.8,
+            "baseSeverity": "CRITICAL",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "1"
+          ]
+        }
+      ],
+      "title": "CVE-2026-98432"
+    }
+  ]
+}

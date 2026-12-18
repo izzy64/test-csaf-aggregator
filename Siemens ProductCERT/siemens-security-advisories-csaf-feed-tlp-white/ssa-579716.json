@@ -12,7 +12,7 @@
     "notes": [
       {
         "category": "summary",
-        "text": "The products listed below contain a session management vulnerability that could allow a deactivated user to continue using an existing session to access and modify data within their previously granted permissions.\n\nSiemens has released new versions for several affected products and recommends to update to the latest versions. Siemens is preparing further fixes and recommends mitigations for products where fixes are not or not yet available.",
+        "text": "The products listed below contain a session management vulnerability that could allow a deactivated user to continue using an existing session to access and modify data within their previously granted permissions.\n\nSiemens has released new versions for several affected products and recommends to update to the latest versions. Siemens is preparing further fixes and recommends following the additional information for products where fixes are not or not yet available.",
         "title": "Summary"
       },
       {
@@ -51,7 +51,7 @@
     ],
     "title": "SSA-579716: Insufficient Session Expiration Vulnerability in Mendix Runtime",
     "tracking": {
-      "current_release_date": "2026-12-01T00:00:00.000Z",
+      "current_release_date": "2026-12-17T00:00:00.000Z",
       "generator": {
         "engine": {
           "name": "Siemens ProductCERT CSAF Generator",
@@ -72,10 +72,16 @@
           "legacy_version": "1.1",
           "number": "2",
           "summary": "Adjusted fix versions for all products."
+        },
+        {
+          "date": "2026-12-17T00:00:00.000Z",
+          "legacy_version": "1.2",
+          "number": "3",
+          "summary": "Adjusted fix versions for Mendix Runtime V9 and Mendix Runtime V10. Added additional information to invalidate a user's session manually."
         }
       ],
       "status": "interim",
-      "version": "2"
+      "version": "3"
     }
   },
   "product_tree": {
@@ -86,9 +92,9 @@
             "branches": [
               {
                 "category": "product_version_range",
-                "name": "vers:all/*",
+                "name": "vers:intdot/<10.24.30",
                 "product": {
-                  "name": "Mendix Runtime V10",
+                  "name": "Mendix Runtime V10 < V10.24.30",
                   "product_id": "1"
                 }
               }
@@ -142,9 +148,9 @@
             "branches": [
               {
                 "category": "product_version_range",
-                "name": "vers:intdot/<9.24.45",
+                "name": "vers:intdot/<9.24.46",
                 "product": {
-                  "name": "Mendix Runtime V9 < V9.24.45",
+                  "name": "Mendix Runtime V9 < V9.24.46",
                   "product_id": "5"
                 }
               }
@@ -186,9 +192,16 @@
           "category": "none_available",
           "details": "Currently no fix is available",
           "product_ids": [
-            "1",
             "4"
           ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Update to V10.24.30 or later version",
+          "product_ids": [
+            "1"
+          ],
+          "url": "https://docs.mendix.com/releasenotes/studio-pro/10/"
         },
         {
           "category": "vendor_fix",
@@ -208,7 +221,7 @@
         },
         {
           "category": "vendor_fix",
-          "details": "Update to V9.24.45 or later version",
+          "details": "Update to V9.24.46 or later version",
           "product_ids": [
             "5"
           ],

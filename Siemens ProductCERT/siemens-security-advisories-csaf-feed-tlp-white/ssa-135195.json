@@ -1,0 +1,2013 @@
+{
+  "document": {
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Disclosure is not limited. (TLPv2: TLP:CLEAR)",
+      "tlp": {
+        "label": "WHITE"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Three vulnerabilities affecting Microsoft components commonly used with Internet Information Services (IIS) have been published, commonly referred to as \"NemesIIS\" (CVE-2026-142748), \"iis2bleed\" (CVE-2026-145705) and CVE-2026-105519. NemesIIS is an improper control of code generation ('code injection') vulnerability in the .NET Framework that could allow an unauthenticated remote attacker to execute arbitrary code. iis2bleed is an out-of-bounds read in Windows HTTP.sys that could allow an unauthenticated remote attacker to disclose information. CVE-2026-105519 is an improper resolution of path equivalence in Microsoft Internet Information Services that allows an unauthorized attacker to execute code over a network. \n\nSiemens recommends specific mitigations for products where fixes are not or not yet available.",
+        "title": "Summary"
+      },
+      {
+        "category": "general",
+        "text": "As a general security measure, Siemens strongly recommends to protect network access to devices with appropriate mechanisms. In order to operate the devices in a protected IT environment, Siemens recommends to configure the environment according to Siemens' operational guidelines for Industrial Security (Download: https://www.siemens.com/cert/operational-guidelines-industrial-security), and to follow the recommendations in the product manuals.\nAdditional information on Industrial Security by Siemens can be found at: https://www.siemens.com/industrialsecurity",
+        "title": "General Recommendations"
+      },
+      {
+        "category": "general",
+        "text": "For further inquiries on security vulnerabilities in Siemens products and solutions, please contact the Siemens ProductCERT: https://www.siemens.com/cert/advisories",
+        "title": "Additional Resources"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "The use of Siemens Security Advisories is subject to the terms and conditions listed on: https://www.siemens.com/productcert/terms-of-use.",
+        "title": "Terms of Use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "productcert@siemens.com",
+      "name": "Siemens ProductCERT",
+      "namespace": "https://www.siemens.com"
+    },
+    "references": [
+      {
+        "category": "self",
+        "summary": "SSA-135195: Multiple IIS Vulnerabilities in Siemens Industrial Products - HTML Version",
+        "url": "https://cert-portal.siemens.com/productcert/html/ssa-135195.html"
+      },
+      {
+        "category": "self",
+        "summary": "SSA-135195: Multiple IIS Vulnerabilities in Siemens Industrial Products - CSAF Version",
+        "url": "https://cert-portal.siemens.com/productcert/csaf/ssa-135195.json"
+      }
+    ],
+    "title": "SSA-135195: Multiple IIS Vulnerabilities in Siemens Industrial Products",
+    "tracking": {
+      "current_release_date": "2026-12-17T00:00:00.000Z",
+      "generator": {
+        "engine": {
+          "name": "Siemens ProductCERT CSAF Generator",
+          "version": "1"
+        }
+      },
+      "id": "SSA-135195",
+      "initial_release_date": "2026-12-17T00:00:00.000Z",
+      "revision_history": [
+        {
+          "date": "2026-12-17T00:00:00.000Z",
+          "legacy_version": "1.0",
+          "number": "1",
+          "summary": "Publication Date"
+        }
+      ],
+      "status": "final",
+      "version": "1"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "COMOS Web",
+                  "product_id": "1"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "COMOS Web"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "Siemens Unified Runtime Certification Manager",
+                  "product_id": "2"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Siemens Unified Runtime Certification Manager"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/>=8.1",
+                "product": {
+                  "name": "Siemens WinCC\u00a0Webnavigator >= V8.1",
+                  "product_id": "3"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "Siemens WinCC\u00a0Webnavigator"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/>=8.2.0.5",
+                "product": {
+                  "name": "SIMATIC BRAUMAT >= V8.2 Update 5",
+                  "product_id": "4"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC BRAUMAT"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC\u00a0D7-SYS",
+                  "product_id": "5"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC\u00a0D7-SYS"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC BX-21A",
+                  "product_id": "6"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC BX-21A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC BX-24A",
+                  "product_id": "7"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC BX-24A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC BX-28A",
+                  "product_id": "8"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC BX-28A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC BX-29A",
+                  "product_id": "9"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC BX-29A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC BX-32A / IPC PX-32A",
+                  "product_id": "10"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC BX-32A / IPC PX-32A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC BX-39A / IPC PX-39A / IPC PX-39A PRO",
+                  "product_id": "11"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC BX-39A / IPC PX-39A / IPC PX-39A PRO"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC BX-53A",
+                  "product_id": "12"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC BX-53A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC BX-53B",
+                  "product_id": "13"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC BX-53B"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC BX-54A",
+                  "product_id": "14"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC BX-54A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC BX-56A",
+                  "product_id": "15"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC BX-56A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC BX-59A",
+                  "product_id": "16"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC BX-59A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC MD-57A",
+                  "product_id": "17"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC MD-57A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC PX-24A",
+                  "product_id": "18"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC PX-24A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC PX-28A",
+                  "product_id": "19"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC PX-28A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC RC-543A",
+                  "product_id": "20"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC RC-543A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC RC-543B",
+                  "product_id": "21"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC RC-543B"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC RC-545A / IPC RW-545A / IPC RS-545A",
+                  "product_id": "22"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC RC-545A / IPC RW-545A / IPC RS-545A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC RS-717A",
+                  "product_id": "23"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC RS-717A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC RS-828A",
+                  "product_id": "24"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC RS-828A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC RW-528A / IPC RW-548A / IPC RS-528A / IPC RS-548A",
+                  "product_id": "25"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC RW-528A / IPC RW-548A / IPC RS-528A / IPC RS-548A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC RW-543A",
+                  "product_id": "26"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC RW-543A"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC RW-543B",
+                  "product_id": "27"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC RW-543B"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC1047E",
+                  "product_id": "28"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC1047E"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC127E",
+                  "product_id": "29"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC127E"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC227E / IPC277E",
+                  "product_id": "30"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC227E / IPC277E"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC227G / IPC277G / IPC277G PRO / IPC327G / IPC377G",
+                  "product_id": "31"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC227G / IPC277G / IPC277G PRO / IPC327G / IPC377G"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC3000 SMART V2",
+                  "product_id": "32"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC3000 SMART V2"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC3000 SMART V3",
+                  "product_id": "33"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC3000 SMART V3"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC327E",
+                  "product_id": "34"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC327E"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC347E",
+                  "product_id": "35"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC347E"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC347G",
+                  "product_id": "36"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC347G"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC377E",
+                  "product_id": "37"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC377E"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC427E / IPC477E / IPC477E PRO",
+                  "product_id": "38"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC427E / IPC477E / IPC477E PRO"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC527G",
+                  "product_id": "39"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC527G"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC547J",
+                  "product_id": "40"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC547J"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC IPC627E / IPC627E-5 /\u00a0IPC647E / IPC677E / IPC847E",
+                  "product_id": "41"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC IPC627E / IPC627E-5 /\u00a0IPC647E / IPC677E / IPC847E"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC PCS 7 V10.0",
+                  "product_id": "42"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC PCS 7 V10.0"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC PCS 7 V9.1",
+                  "product_id": "43"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC PCS 7 V9.1"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC S7-Fail-safe Configuration Tool (S7-FCT)",
+                  "product_id": "44"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC S7-Fail-safe Configuration Tool (S7-FCT)"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/>=8.2.0.5",
+                "product": {
+                  "name": "SIMATIC SISTAR >= V8.2 Update 5",
+                  "product_id": "45"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC SISTAR"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC STEP 7 Safety V20",
+                  "product_id": "46"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC STEP 7 Safety V20"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/>=8.0",
+                "product": {
+                  "name": "SIMATIC WinCC Audit >= V8.0",
+                  "product_id": "47"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC Audit"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/>=8.0",
+                "product": {
+                  "name": "SIMATIC WinCC Calendar Options >= V8.0",
+                  "product_id": "48"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC Calendar Options"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/>=8.1",
+                "product": {
+                  "name": "SIMATIC WinCC Datamonitor >= V8.1",
+                  "product_id": "49"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC Datamonitor"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/>=8.2",
+                "product": {
+                  "name": "SIMATIC WinCC Essential Edition >= V8.2",
+                  "product_id": "50"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC Essential Edition"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/>=7.5.2.2",
+                "product": {
+                  "name": "SIMATIC WinCC\u00a0IndustrialDataBridge >= V7.5 SP2 Update 2",
+                  "product_id": "51"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC\u00a0IndustrialDataBridge"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/>=8.0",
+                "product": {
+                  "name": "SIMATIC WinCC PerformanceMonitor >= V8.0",
+                  "product_id": "52"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC PerformanceMonitor"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/>=8.0",
+                "product": {
+                  "name": "SIMATIC WinCC ProAgent >= V8.0",
+                  "product_id": "53"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC ProAgent"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/>=18.0.1",
+                "product": {
+                  "name": "SIMATIC WinCC Runtime Professional V18 >= V18.0 SP1",
+                  "product_id": "54"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC Runtime Professional V18"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC WinCC Runtime Professional V19",
+                  "product_id": "55"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC Runtime Professional V19"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC WinCC Runtime Professional V20",
+                  "product_id": "56"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC Runtime Professional V20"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC WinCC Runtime Professional V21",
+                  "product_id": "57"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC Runtime Professional V21"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/>=21.1",
+                "product": {
+                  "name": "SIMATIC WinCC Unified SIQENCE >= V21.1",
+                  "product_id": "58"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC Unified SIQENCE"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/>=7.5.2.22",
+                "product": {
+                  "name": "SIMATIC WinCC V7.5 >= V7.5 SP2 Update 22",
+                  "product_id": "59"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC V7.5"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC WinCC V8.0",
+                  "product_id": "60"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC V8.0"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC WinCC V8.1",
+                  "product_id": "61"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC V8.1"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC WinCC V8.2",
+                  "product_id": "62"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "SIMATIC WinCC V8.2"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "TIA Portal Cloud Connector",
+                  "product_id": "63"
+                }
+              }
+            ],
+            "category": "product_name",
+            "name": "TIA Portal Cloud Connector"
+          }
+        ],
+        "category": "vendor",
+        "name": "Siemens"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-105519",
+      "cwe": {
+        "id": "CWE-41",
+        "name": "Improper Resolution of Path Equivalence"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "text": "Improper resolution of path equivalence in Microsoft Internet Information Services allows an unauthorized attacker to execute code over a network.",
+          "title": "CVE Description"
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43",
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      },
+      "remediations": [
+        {
+          "category": "mitigation",
+          "details": "If sensitive application configuration data may have been exposed before the security update was installed, assess the system for potential compromise and rotate potentially disclosed secrets, such as ASP.NET machine keys and database credentials, as applicable. Installing the security update does not invalidate previously compromised credentials or cryptographic keys.",
+          "product_ids": [
+            "11",
+            "15",
+            "16",
+            "20",
+            "21",
+            "26",
+            "27",
+            "29",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "6"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "If the security update cannot be installed immediately, consider temporarily disabling HTTP/2 and HTTP/3 in HTTP.sys. This may affect applications and services that depend on these protocols. Verify compatibility before applying the configuration changes and restart the affected systems afterward.",
+          "product_ids": [
+            "11",
+            "15",
+            "16",
+            "20",
+            "21",
+            "26",
+            "27",
+            "29",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "6"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "If the security update cannot be installed immediately, restrict access to affected IIS web applications to trusted networks and hosts, for example by using a VPN, firewall rules, or IP allowlisting. These measures reduce exposure but do not eliminate the vulnerability.",
+          "product_ids": [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "Restrict network access to the IIS web server to trusted networks and hosts only, for example with firewall rules. Do not expose the affected systems directly to the internet. Operate them within a protected network environment and follow Siemens' operational guidelines for industrial security. This reduces the exposure but does not replace installing the updates.",
+          "product_ids": [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Install the latest Windows and .NET security updates via Windows Update. Restrict network access until updates can be applied.",
+          "product_ids": [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 8.1,
+            "baseSeverity": "HIGH",
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        }
+      ],
+      "title": "CVE-2026-105519"
+    },
+    {
+      "cve": "CVE-2026-142748",
+      "cwe": {
+        "id": "CWE-94",
+        "name": "Improper Control of Generation of Code ('Code Injection')"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "text": "Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network.",
+          "title": "CVE Description"
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "1",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "2",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "3",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "4",
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48",
+          "49",
+          "5",
+          "50",
+          "51",
+          "52",
+          "53",
+          "54",
+          "55",
+          "56",
+          "57",
+          "58",
+          "59",
+          "6",
+          "60",
+          "61",
+          "62",
+          "63",
+          "7",
+          "8",
+          "9"
+        ]
+      },
+      "remediations": [
+        {
+          "category": "mitigation",
+          "details": "If sensitive application configuration data may have been exposed before the security update was installed, assess the system for potential compromise and rotate potentially disclosed secrets, such as ASP.NET machine keys and database credentials, as applicable. Installing the security update does not invalidate previously compromised credentials or cryptographic keys.",
+          "product_ids": [
+            "11",
+            "15",
+            "16",
+            "20",
+            "21",
+            "26",
+            "27",
+            "29",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "4",
+            "40",
+            "41",
+            "42",
+            "43",
+            "45",
+            "46",
+            "54",
+            "55",
+            "56",
+            "57",
+            "59",
+            "6",
+            "60",
+            "61",
+            "62"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "If the security update cannot be installed immediately, consider temporarily disabling HTTP/2 and HTTP/3 in HTTP.sys. This may affect applications and services that depend on these protocols. Verify compatibility before applying the configuration changes and restart the affected systems afterward.",
+          "product_ids": [
+            "11",
+            "15",
+            "16",
+            "20",
+            "21",
+            "26",
+            "27",
+            "29",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "4",
+            "40",
+            "41",
+            "42",
+            "43",
+            "45",
+            "46",
+            "54",
+            "55",
+            "56",
+            "57",
+            "59",
+            "6",
+            "60",
+            "61",
+            "62"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "If the security update cannot be installed immediately, restrict access to affected IIS web applications to trusted networks and hosts, for example by using a VPN, firewall rules, or IP allowlisting. These measures reduce exposure but do not eliminate the vulnerability.",
+          "product_ids": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "2",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "3",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "4",
+            "40",
+            "41",
+            "42",
+            "43",
+            "44",
+            "45",
+            "46",
+            "47",
+            "48",
+            "49",
+            "5",
+            "50",
+            "51",
+            "52",
+            "53",
+            "54",
+            "55",
+            "56",
+            "57",
+            "58",
+            "59",
+            "6",
+            "60",
+            "61",
+            "62",
+            "63",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "Restrict network access to the IIS web server to trusted networks and hosts only, for example with firewall rules. Do not expose the affected systems directly to the internet. Operate them within a protected network environment and follow Siemens' operational guidelines for industrial security. This reduces the exposure but does not replace installing the updates.",
+          "product_ids": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "2",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "3",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "4",
+            "40",
+            "41",
+            "42",
+            "43",
+            "44",
+            "45",
+            "46",
+            "47",
+            "48",
+            "49",
+            "5",
+            "50",
+            "51",
+            "52",
+            "53",
+            "54",
+            "55",
+            "56",
+            "57",
+            "58",
+            "59",
+            "6",
+            "60",
+            "61",
+            "62",
+            "63",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Install the latest Windows and .NET security updates via Windows Update.\nRestrict network access until updates can be applied.",
+          "product_ids": [
+            "2",
+            "3",
+            "4",
+            "44",
+            "45",
+            "47",
+            "48",
+            "49",
+            "5",
+            "50",
+            "51",
+            "52",
+            "53",
+            "58",
+            "63"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Install the latest Windows and .NET security updates via Windows Update.",
+          "product_ids": [
+            "1"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Install the latest Windows and .NET security updates via Windows Update.\nRestrict network access until updates can be applied.",
+          "product_ids": [
+            "59",
+            "60",
+            "61",
+            "62"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Install the latest Windows and .NET security updates via Windows Update. Restrict network access until updates can be applied.",
+          "product_ids": [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "46",
+            "54",
+            "55",
+            "56",
+            "57",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 9.8,
+            "baseSeverity": "CRITICAL",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "2",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "3",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "4",
+            "40",
+            "41",
+            "42",
+            "43",
+            "44",
+            "45",
+            "46",
+            "47",
+            "48",
+            "49",
+            "5",
+            "50",
+            "51",
+            "52",
+            "53",
+            "54",
+            "55",
+            "56",
+            "57",
+            "58",
+            "59",
+            "6",
+            "60",
+            "61",
+            "62",
+            "63",
+            "7",
+            "8",
+            "9"
+          ]
+        }
+      ],
+      "title": "CVE-2026-142748"
+    },
+    {
+      "cve": "CVE-2026-145705",
+      "cwe": {
+        "id": "CWE-125",
+        "name": "Out-of-bounds Read"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "text": "Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.",
+          "title": "CVE Description"
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43",
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      },
+      "remediations": [
+        {
+          "category": "mitigation",
+          "details": "If sensitive application configuration data may have been exposed before the security update was installed, assess the system for potential compromise and rotate potentially disclosed secrets, such as ASP.NET machine keys and database credentials, as applicable. Installing the security update does not invalidate previously compromised credentials or cryptographic keys.",
+          "product_ids": [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "If the security update cannot be installed immediately, consider temporarily disabling HTTP/2 and HTTP/3 in HTTP.sys. This may affect applications and services that depend on these protocols. Verify compatibility before applying the configuration changes and restart the affected systems afterward.",
+          "product_ids": [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "Restrict network access to the IIS web server to trusted networks and hosts only, for example with firewall rules. Do not expose the affected systems directly to the internet. Operate them within a protected network environment and follow Siemens' operational guidelines for industrial security. This reduces the exposure but does not replace installing the updates.",
+          "product_ids": [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Install the latest Windows and .NET security updates via Windows Update. Restrict network access until updates can be applied.",
+          "product_ids": [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 7.5,
+            "baseSeverity": "HIGH",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "version": "3.1"
+          },
+          "products": [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        }
+      ],
+      "title": "CVE-2026-145705"
+    }
+  ]
+}
